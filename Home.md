@@ -1,5 +1,9 @@
 Welcome to the kotlin-common wiki!
 
+## Sdk version
+[![](https://jitpack.io/v/Krunal-Kevadiya/kotlin-common.svg)](https://jitpack.io/#Krunal-Kevadiya/kotlin-common)
+
+# Application Documentation
 This SDK provided below feature with easy to used.
 
 1. Button With Progress 
@@ -18,3 +22,23 @@ This SDK provided below feature with easy to used.
 1. Skeleton
 1. Location
 1. Pull Down To Refresh
+
+# How to integrated
+To get a Git project into your build:
+
+Step 1. Add the JitPack repository to your build file
+Add it in your root build.gradle at the end of repositories:
+```groovy
+allprojects {
+	repositories {
+		...
+		maven { url 'https://jitpack.io' }
+	}
+}
+```
+Step 2. Add the dependency
+```groovy
+dependencies {
+        implementation 'com.github.Krunal-Kevadiya:kotlin-common:1.0.7'
+}
+```
