@@ -42,5 +42,3 @@ dependencies {
         implementation 'com.github.Krunal-Kevadiya:kotlin-common:1.0.7'
 }
 ```
-## Screen-Shot
-![Alt Text](https://github.com/Krunal-Kevadiya/kotlin-common/blob/master/settings/screen-shot/device-2019-02-13-105002.gif)
