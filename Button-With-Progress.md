@@ -2,7 +2,9 @@
 
 - The huge majority of apps in Play Store uses Progress Dialog to show progress, but some high quality apps innovate with nice animations to show the user that he should wait. Let's see how to make a different loading animation: Morph a button into a loading spinner.
 
+
 # How to use
+
 - Add the button in your layout file and customize it the way you like it.
 ```xml
 <com.kotlinlibrary.buttonview.RoundButton
@@ -26,6 +28,7 @@
     app:rb_drawable_color="@color/colorAccent"
     app:rb_drawable_resource="@drawable/ic_cancel_white"/>
 ```
+
 - Here there are define all property which are available and you have used it.
 ```xml
 <declare-styleable name="RoundButton">
@@ -64,6 +67,7 @@
         <attr name="rb_text_color_disabled" format="color" />
     </declare-styleable>
 ```
+
 - Then, instanciate the button
 ```kotlin
    //Create variable and bind your xml component on that object.
@@ -79,3 +83,5 @@
    buttonLogin.stopAnimation()
 ```
 
+## Screen-Shot
+![Alt Text](https://github.com/Krunal-Kevadiya/kotlin-common/blob/master/settings/screen-shot/device-2019-02-13-105002.gif)
