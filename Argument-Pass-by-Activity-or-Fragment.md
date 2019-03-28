@@ -1,6 +1,6 @@
 A collection of useful extension methods for Android.
 
-   These methods can be used with `Activity`, `Fragment`, and support library `Fragment` subclasses. You can also implement `ArgumentsAware` interface to provide a custom arguments source. Full list of supported bindings:
+   Argument bind methods can be used with `Activity`, `Fragment`, and support library `Fragment` subclasses. You can also implement `ArgumentsAware` interface to provide a custom arguments source. Full list of supported bindings:
    - `bindArgument<Boolean>` / `bindOptionalArgument<Boolean>`
    - `bindArgument<Double>` / `bindOptionalArgument<Double>`
    - `bindArgument<Int>` / `bindOptionalArgument<Int>`
