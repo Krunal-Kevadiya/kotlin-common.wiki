@@ -1,10 +1,4 @@
-A collection of useful extension methods for Android
-
-1. Arguments Bindings
-1. Preferences Bindings
-1. Resources Bindings
-
-- Arguments Bindings.
+A collection of useful extension methods for Android.
 
    These methods can be used with `Activity`, `Fragment`, and support library `Fragment` subclasses. You can also implement `ArgumentsAware` interface to provide a custom arguments source. Full list of supported bindings:
    - `bindArgument<Boolean>` / `bindOptionalArgument<Boolean>`
@@ -19,7 +13,7 @@ A collection of useful extension methods for Android
    - `bindArgument<Serializable>` / `bindOptionalArgument<Serializable>`
 
    Every `bindXXXArgument` returns a `ReadWriteProperty` so they can be used with `var`'s as well. In this case you don't have to deal with `Bundle` at all. No explicit `Bundle` creation, no silly `EXTRA_XXX` constants, no annoying `Bundle.putXXX` and `Bundle.getXXX` calls. Everything just works:
-   - In Activity use
+- In Activity use
 ```kotlin
 class ArgumentActivity : AppCompatActivity() {
 
@@ -31,7 +25,7 @@ class ArgumentActivity : AppCompatActivity() {
     }
 
     // Extra name is automatically inferred from property name ("name" in this case)
-    var Name by bindArgument<String>("name")
+    var name by bindArgument<String>("name")
 
     // You can also provide a default value using "default" named argument
     var picture by bindArgument("picture", "")
@@ -47,22 +41,22 @@ class ArgumentActivity : AppCompatActivity() {
     }
 }
 ```
-   - In Fragment use
+- In Fragment use
 ```kotlin
 class UserProfileFragment : Fragment() {
     companion object {
         fun newInstance(): UserProfileFragment = UserProfileFragment().apply {
-            this.Name= "Krunal Kevadiya"
-            this.profilePic = "http:\\xyz.com\abc.jpg"
+            this.name= "Krunal Kevadiya"
+            this.profile = "http:\\xyz.com\abc.jpg"
             this.email = null
         }
     }
 
-    // extra name is automatically inferred from property name ("Name" in this case)
-    var Name by bindArgument<String>()
+    // extra name is automatically inferred from property name ("name" in this case)
+    var name by bindArgument<String>()
 
     // you can also provide a default value using "default" named argument
-    var profilePic by bindArgument(default = "")
+    var profile by bindArgument(default = "")
 
     var email by bindOptionalArgument<String>()
 
