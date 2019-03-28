@@ -25,7 +25,7 @@ myEditText.nonEmpty() {
 ```
 There are around 30+ built-in rules in the core module library. You can check all these in Rules page.
 ## Multiple Validation Checks
-**Validation **also supports multiple validation checks at same time using Validator class like this:
+**Validation** also supports multiple validation checks at same time using Validator class like this:
 // This example will check that whether user entered password has
 // atleast one number, one spcial character, and one upper case.
 ```kotlin
