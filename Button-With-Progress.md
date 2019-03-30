@@ -84,4 +84,4 @@
 ```
 
 ## Screen-Shot
-![](/settings/screen-shot/progress_button.gif)
+![](https://github.com/Krunal-Kevadiya/kotlin-common/blob/master/settings/screen-shot/progress_button.gif)
