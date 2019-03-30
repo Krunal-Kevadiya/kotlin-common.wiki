@@ -114,3 +114,4 @@ class StatusBarAlertViewActivity : AppCompatActivity() {
     }
 }
 ```
+![](https://github.com/Krunal-Kevadiya/kotlin-common/blob/master/settings/screen-shot/ic_alert_view.gif)
