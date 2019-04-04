@@ -58,3 +58,5 @@ class SwipeToRefreshActivity : AppCompatActivity() {
     }
 }
 ```
+## Screen-shot
+![](https://github.com/Krunal-Kevadiya/kotlin-common/blob/master/settings/screen-shot/swipe_to_refresh.gif)
