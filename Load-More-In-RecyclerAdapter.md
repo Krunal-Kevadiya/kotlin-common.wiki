@@ -50,7 +50,51 @@ class LoadMoreActivity : AppCompatActivity() {
    noPaginate.setNoMoreItems(false); //Method onLoadMore will not to call
    noPaginate.unbind(); //Don't forget call it on onDestroy();
 ```
+# Custom Loading and Error
+For custom error and loaging item just implement the interfaces ErrorItem or LoadingItem
+
+### Custom error:
+```kotlin
+    class CustomErrorItem : ErrorItem {
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+            val view = LayoutInflater.from(parent.context).inflate(R.layout.item_error, parent, false)
+            return object : RecyclerView.ViewHolder(view) {}
+        }
+
+        override fun onBindViewHolder(
+            holder: RecyclerView.ViewHolder,
+            position: Int,
+            repeatListener: OnRepeatListener?
+        ) {
+            val btnRepeat = holder.itemView.findViewById<View>(R.id.btnRepeat) as Button
+            btnRepeat.setOnClickListener {
+                repeatListener?.onClickRepeat()
+            }
+        }
+    }
+```
+### Custom loading:
+```kotlin
+    class CustomLoadingItem : LoadingItem {
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+            val view = LayoutInflater.from(parent.context).inflate(R.layout.item_loading, parent, false)
+            return object : RecyclerView.ViewHolder(view) {}
+        }
+
+        override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {}
+    }
+```
+### Install with custom items and trigger threshold
+```kotlin
+noPaginate = NoPaginate {
+            loadingTriggerThreshold = 0
+            recyclerView = recyclerViews
+            loadingItem = CustomLoadingItem()
+            errorItem = CustomErrorItem()
+            direction = Direction.DOWN
+            onLoadMore = {}
+}
+```
 ## Roadmap
-1. Custom Loading and Error
 1. Double-sided pagination
 2. Delegate for Presenter or Interactor, with implementation Limit/Offset and Page pagination
