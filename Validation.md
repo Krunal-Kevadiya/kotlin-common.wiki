@@ -143,25 +143,25 @@ You can define ValidatedObservableField with two value. one is component value a
 ```
 ```kotlin
 <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/edt_lay_password"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_10sdp"
-            app:errorEnabled="true"
-            app:error="@{viewModel.editTextPassword.error ?? ``}"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btnValidation">
+    android:id="@+id/edt_lay_password"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/_10sdp"
+    app:errorEnabled="true"
+    app:error="@{viewModel.editTextPassword.error ?? ``}"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/btnValidation">
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/edt_password"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textPassword"
-                android:text="@={viewModel.editTextPassword.value}"
-                android:hint="Password"/>
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/edt_password"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textPassword"
+        android:text="@={viewModel.editTextPassword.value}"
+        android:hint="Password"/>
 
-        </com.google.android.material.textfield.TextInputLayout>
+</com.google.android.material.textfield.TextInputLayout>
 ```
 Also you have check on button click event then
 ```kotlin
