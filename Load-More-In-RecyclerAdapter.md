@@ -66,7 +66,7 @@ For custom error and loaging item just implement the interfaces ErrorItem or Loa
             position: Int,
             repeatListener: OnRepeatListener?
         ) {
-            val btnRepeat = holder.itemView.findViewById<View>(R.id.btnRepeat) as Button
+            val btnRepeat = holder.itemView.findViewById<Button>(R.id.btnRepeat)
             btnRepeat.setOnClickListener {
                 repeatListener?.onClickRepeat()
             }
