@@ -84,4 +84,4 @@ Here there are define all property which are available and you have used it.
 ```
 
 ## Screen-Shot
-![](https://github.com/Krunal-Kevadiya/kotlin-common/blob/master/settings/screen-shot/progress_button.gif)
+![](https://github.com/Krunal-Kevadiya/kotlin-common/blob/master/settings/screen-shot/ProgressButton.gif)
