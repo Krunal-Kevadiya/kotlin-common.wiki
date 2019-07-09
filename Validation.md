@@ -3,10 +3,10 @@
 For example, you can validate any email string like this: 
 ```kotlin
 var myEmailStr = "krunal.k@gmail.com"
-var isValid = myEmailStr.validEmail()  // isValid will be true or false
+var isValid = myEmailStr.validEmail<Int>()  // isValid will be true or false
 
 // Or you can also validate with an error callback method
-myEmailStr.validEmail() {
+myEmailStr.validEmail<String>() {
     // This method will be called when myEmailStr is not a valid email.
     Toast.makeText(contex, it, Toast.LENGTH_SHORT).show()
 }
@@ -15,10 +15,10 @@ myEmailStr.validEmail() {
 These built-in rules can also be applied on text views like `EditText`, `TextView`, `AutoCompleteTextView` and `Spinner` like this.
 ```kotlin
 var myEditText = findViewById<EditText>(R.id.myEditText)
-var isValid = myEditText.nonEmpty()        // Checks if edit text is empty or not
+var isValid = myEditText.nonEmpty<String>()        // Checks if edit text is empty or not
 
 // Or with error callback method like this
-myEditText.nonEmpty() {
+myEditText.nonEmpty<String>() {
     // This method will be called when myEditText is empty.
     myEditText.error = it
 }
@@ -30,7 +30,7 @@ There are around 30+ built-in rules in the core module library. You can check al
 // atleast one number, one spcial character, and one upper case.
 ```kotlin
 var txtPassword = findViewById<EditText>(R.id.txtPassword)
-txtPassword.validator()
+txtPassword.validator<String>()
            .nonEmpty()
            .atleastOneNumber()
            .atleastOneSpecialCharacters()
@@ -46,7 +46,10 @@ txtPassword.validator()
 ## Create Your Own Custom Validation Checks
 You can also add your own custom by extending BaseRule class.
 ```kotlin
-class EmailRule : BaseRule {
+class EmailRule<ErrorMessage>(
+    var errorMsg: ErrorMessage? = null,
+    clazz: Class<ErrorMessage>
+) : BaseRule<ErrorMessage>(clazz) {
     // add your validation logic in this method
     override fun validate(text: String) : Boolean {
         // Apply your validation rule logic here
@@ -54,15 +57,24 @@ class EmailRule : BaseRule {
     }
     
     // Add your invalid check message here
-    override fun getErrorMessage() : String {
-        return "Please enter valid email address"
+    override fun getErrorMessage(): ErrorMessage? {
+        return when {
+            errorMsg != null -> errorMsg
+            typed(kotlin.String::class.java, java.lang.String::class.java) -> "Invalid Email Address!" as? ErrorMessage
+            typed(kotlin.Int::class.java, java.lang.Integer::class.java) -> R.string.vald_invalid_email_address as? ErrorMessage
+            else -> throw MismatchErrorTypeException()
+        }
+    }
+
+    override fun setError(msg: ErrorMessage?) {
+        errorMsg = msg
     }
 }
 ```
 You can use this rule using Validator.addRule() method like this:
 ```kotlin
 var myEditText = findViewById<EditText>(R.id.myEditText)
-var myEditText.validator()
+var myEditText.validator<String>()
     .addRule(EmailRule())
     .addErrorCallback { 
         // In case of invalid, this method will be called.
@@ -80,8 +92,8 @@ var edtLastName = findViewById<EditText>(R.id.edtLastName)
 var edtEmail = findViewById<EditText>(R.id.edtEmail)
 var edtPassword = findViewById<EditText>(R.id.edtPassword)
 
-if (edtFirstName.nonEmpty() && edtLastName.nonEmpty() 
-    && edtEmail.nonEmpty()&& edtPassword.nonEmpty()) {
+if (edtFirstName.nonEmpty<String>() && edtLastName.nonEmpty<String>() 
+    && edtEmail.nonEmpty<String>()&& edtPassword.nonEmpty<String>()) {
     // All views are non-empty. You are safe to submit the data to server.
 }
 else {
@@ -99,14 +111,14 @@ var edtEmail = findViewById<EditText>(R.id.edtEmail)
 var edtPassword = findViewById<EditText>(R.id.edtPassword)
 
 // Empty check
-nonEmptyList(edtFirstName, edtLastName, edtEmail, edtPassword) { view, msg ->
+nonEmptyList<String>(edtFirstName, edtLastName, edtEmail, edtPassword) { view, msg ->
     view.error = msg
     // The view will contain the exact view which is empty
     // The msg will contain the error message 
 }
 
 // Min-length Check - all views should have atleast 5 characters
-minLengthList(5, edtFirstName, edtLastName, edtEmail, edtPassword) { view, msg ->
+minLengthList<String>(5, edtFirstName, edtLastName, edtEmail, edtPassword) { view, msg ->
     view.error = msg
     // The view will contain the exact view which is less than 5 characters
     // The msg will contain the error message 
@@ -117,7 +129,7 @@ You can apply all the built-in rules just by adding List suffix in the rule name
 The Validator class provides callback methods with addErrorCallback() and  addSuccessCallback() methods. For example:
 ```kotlin
 var myNumber = "1234567"
-var validator = Validator(myNumber)
+var validator = Validator<String>(myNumber)
 
 validator.startWithNumber()
     .addErrorCallback { msg ->
@@ -133,7 +145,7 @@ validator.startWithNumber()
 ## Data-Binding with ObservableField
 You can define ValidatedObservableField with two value. one is component value and second is onChange value. here onChange is enable/disable property for apply validation on text change time. 
 ```kotlin
-    val editTextPassword: ValidatedObservableField<String> = ValidatedObservableField("", true)
+    val editTextPassword = bindValidator<String>("", true)
         .nonEmpty("Please enter your password.")
         .regex(".*[A-Z]+.*", "Must contain capital letters.")
         .regex(".*[0-9]+.*", "Must contain digits.")
