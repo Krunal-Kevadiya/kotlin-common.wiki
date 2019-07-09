@@ -49,12 +49,12 @@ Here there are define all property which are available and you have used it.
 | pb_state_failure_drawableTint |  |
 | pb_state_with_stroke |  |
 | pb_state_revert_delay |  |
-| android:drawablePadding |  |
-| pb_image_drawable |  |
-| pb_image_drawableTint |  |
-| pb_anim_duration |  |
-| pb_anim_corner_radius |  |
-| pb_anim_alpha_morphing |  |
+| android:drawablePadding | Apply padding in drawable <br/> `Ex: android:drawablePadding="@dimen/_10sdp"` |
+| pb_image_drawable | Create image/icon button |
+| pb_image_drawableTint | Apply tint color of image/icon |
+| pb_anim_duration | Set circle progress bar animation duration |
+| pb_anim_corner_radius | Set corner rounded radius when progress bar visible |
+| pb_anim_alpha_morphing | Set background alpha when progress animation start |
 | pb_progress_style |  |
 | pb_progress_drawable |  |
 | pb_progress_inner_drawable |  |
