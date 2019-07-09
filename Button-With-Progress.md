@@ -7,66 +7,66 @@
 
 - Add the button in your layout file and customize it the way you like it.
 ```xml
-<com.kotlinlibrary.buttonview.RoundButton
-    android:id="@+id/fab_login"
-    style="@style/TextStyle"
-    android:layout_width="@dimen/_50sdp"
-    android:layout_height="@dimen/_50sdp"
-    android:gravity="center"
-    app:rb_animation_duration="100"
-    app:rb_animation_corner_radius="@dimen/_50sdp"
-    app:rb_animation_alpha="false"
-    app:rb_animation_progress_color="@android:color/white"
-    app:rb_animation_progress_padding="@dimen/_10sdp"
-    app:rb_animation_progress_width="@dimen/_2sdp"
-    app:rb_background_color="@color/colorAccent"
-    app:rb_background_color_pressed="@color/colorAccent"
-    app:rb_corner_color="@color/colorAccent"
-    app:rb_corner_color_pressed="@color/colorAccent"
-    app:rb_corner_radius="@dimen/_50sdp"
-    app:rb_corner_width="@dimen/_2sdp"
-    app:rb_drawable_color="@color/colorAccent"
-    app:rb_drawable_resource="@drawable/ic_cancel_white"/>
+<com.kotlinlibrary.buttonview.ProgressButton
+        android:id="@+id/btn_normal"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_50sdp"
+        android:gravity="center"
+        android:text="@string/btn_normal"
+        android:textColor="@color/colorLine"
+        app:pb_normal_color="@color/colorAccent"
+        app:pb_progress_style="dots"
+        app:pb_progress_dots_count="2"
+        app:pb_corner_radius="@dimen/_25sdp"
+        app:pb_anim_corner_radius="@dimen/_25sdp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintRight_toRightOf="parent" />
 ```
 
-- Here there are define all property which are available and you have used it.
-```xml
-<declare-styleable name="RoundButton">
-        <attr name="rb_animation_duration" format="integer" />
-        <attr name="rb_animation_corner_radius" format="dimension" />
-        <attr name="rb_animation_alpha" format="boolean" />
-        <attr name="rb_animation_progress_color" format="color" />
-        <attr name="rb_animation_progress_padding" format="dimension" />
-        <attr name="rb_animation_progress_width" format="dimension" />
-        <attr name="rb_animation_progress_style" format="enum">
-            <enum name="circle" value="0" />
-            <enum name="dots" value="1" />
-            <enum name="custom" value="2" />
-        </attr>
-        <attr name="rb_animation_custom_resource" format="reference" />
-        <attr name="rb_animation_inner_resource" format="reference" />
-        <attr name="rb_animation_inner_resource_color" format="color" />
+## List of Property
+Here there are define all property which are available and you have used it.
 
-        <attr name="rb_drawable_color" format="color" />
-        <attr name="rb_drawable_resource" format="reference" />
-        <attr name="rb_success_color" format="color" />
-        <attr name="rb_success_resource" format="reference" />
-        <attr name="rb_failure_color" format="color" />
-        <attr name="rb_failure_resource" format="reference" />
-
-        <attr name="rb_corner_radius" format="dimension" />
-        <attr name="rb_corner_width" format="dimension" />
-        <attr name="rb_corner_color" format="color" />
-        <attr name="rb_corner_color_pressed" format="color" />
-        <attr name="rb_corner_color_disabled" format="color" />
-        <attr name="rb_background_color" format="color" />
-        <attr name="rb_background_color_pressed" format="color" />
-        <attr name="rb_background_color_disabled" format="color" />
-        <attr name="rb_text_color" format="color" />
-        <attr name="rb_text_color_pressed" format="color" />
-        <attr name="rb_text_color_disabled" format="color" />
-    </declare-styleable>
-```
+| Property| Description |
+| ------------- | ------------- |
+| pb_gradient_name  | In build 168 gradient provided, if you want to used then set name <br/> `Ex: app:pb_gradient_name="HappyAcid"` |
+| pb_gradient_type  | Used for apply Effect of gradient like Linear, Radial and Sweep <br/> `Ex: app:pb_gradient_type="Linear"`|
+| pb_radial_radius | This property used for Radial type gradient in set radius of radial gradient <br/> `Ex: app:pb_radial_radius="60"` |
+| pb_gradient_angle | Apply gradient angle, Range 0 to 360 <br/> `Ex: app:pb_gradient_angle="200"` |
+| pb_gradient_colors | Set gradient color array <br/> `Ex: app:pb_gradient_colors="@array/colors"` <br/> `<array name="colors">`<br/>`<item>#008577</item>`<br/>`<item>#D81B60</item>`<br/>`<item>#2AB63A</item>`<br/>`</array>`|
+| pb_gradient_positions | Set color offset to display which position, Range 0.0 to 1.0 <br/> `Ex: app:pb_gradient_positions="@array/positions"`<br/>`<string-array name="positions">`<br/>`<item>0.0</item>`<br/>`     <item>0.99</item>`<br/>`<item>1.0</item>`<br/>`</string-array>` |
+| pb_normal_color | Used for solid background <br/> `Ex: app:pb_normal_color="@color/colorPrimary"` |
+| pb_corner_radius | Used for rounded corner set <br/> `Ex: app:pb_corner_radius="@dimen/_25sdp"` |
+| pb_corner_topLeftRadius | Apply top left corner in rounded shape and other as it is <br/> `Ex: app:pb_corner_topLeftRadius="@dimen/_25sdp"`  |
+| pb_corner_topRightRadius | Apply top right corner in rounded shape and other as it is <br/> `Ex: app:pb_corner_topRightRadius="@dimen/_25sdp"` |
+| pb_corner_bottomLeftRadius | Apply bottom left corner in rounded shape and other as it is <br/> `Ex: app:pb_corner_bottomLeftRadius="@dimen/_25sdp"` |
+| pb_corner_bottomRightRadius | Apply bottom right corner in rounded shape and other as it is <br/> `Ex: app:pb_corner_bottomRightRadius="@dimen/_25sdp"` |
+| pb_state_success_backgroundColor |  |
+| pb_state_success_drawable |  |
+| pb_state_success_drawableTint |  |
+| pb_state_failure_backgroundColor |  |
+| pb_state_failure_drawable |  |
+| pb_state_failure_drawableTint |  |
+| pb_state_with_stroke |  |
+| pb_state_revert_delay |  |
+| android:drawablePadding |  |
+| pb_image_drawable |  |
+| pb_image_drawableTint |  |
+| pb_anim_duration |  |
+| pb_anim_corner_radius |  |
+| pb_anim_alpha_morphing |  |
+| pb_progress_style |  |
+| pb_progress_drawable |  |
+| pb_progress_inner_drawable |  |
+| pb_progress_inner_drawableTint |  |
+| pb_progress_width |  |
+| pb_progress_padding |  |
+| pb_progress_color |  |
+| pb_progress_dots_count |  |
+| pb_stroke_width |  |
+| pb_stroke_color |  |
+| pb_stroke_dash_width |  |
+| pb_stroke_dash_gap |  |
 
 - Then, instanciate the button
 ```kotlin
